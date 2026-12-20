@@ -1,0 +1,14 @@
+{
+  "name": "domyeon",
+  "description": "다이어그램 스킬 모음",
+  "owner": {
+    "name": "mskyun721"
+  },
+  "plugins": [
+    {
+      "name": "domyeon",
+      "source": "./",
+      "description": "다이어그램 스킬: 플로우차트, 스윔레인, ERD, 소프트웨어·시스템·네트워크 아키텍처"
+    }
+  ]
+}

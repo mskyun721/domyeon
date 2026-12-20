@@ -1,0 +1,44 @@
+# Changelog
+
+## 0.5.0
+
+- 설치 방식 변경: 표준 스킬 구조(`.claude-plugin/`, `skills/fig-diagram/`)만 사용. 플러그인으로 설치하거나 스킬 폴더를 복사
+- 명령 위치 변경: `python3 <스킬 폴더>/scripts/domyeon.py doctor|render|check`
+- 제거: `setup`, `uninstall` 명령, `domyeon.lock`, 호스트 탐지, Python 패키지 배포
+- `domyeon.toml` 은 선택. 없으면 기본값 사용
+- `doctor` 는 실행 환경, 스킬 파일, 설정, 렌더 도구를 점검
+- 화면이 없는 Linux 에서 `render` 가 `drawio` 를 `xvfb-run` 으로 실행 (root 이면 `--no-sandbox` 추가)
+- Python 3.10 지원
+- 렌더 실패 메시지에 렌더 도구의 `Error:` 줄을 우선 표시
+
+## 0.4.0
+
+- 스윔레인, ERD, 네트워크 아키텍처의 참조 문서와 `check` 점검 규칙 추가. 여섯 종류 모두 종류별 규칙 적용
+- mermaid `erDiagram` 선언의 내용 검사 추가 (엔티티, 열, 키, 관계의 수)
+- 스킬 본문에 "질문 → 종류" 선택표 추가
+- 네트워크 그림용 draw.io 내장 도형 최소 세트를 참조 문서에 추가 (파일은 싣지 않음)
+- 설정 `max_lanes` 추가
+- 예시 묶음 추가: 스윔레인, ERD, 네트워크 아키텍처, 소프트웨어 아키텍처
+- 바뀐 동작: `swimlane`, `erd`, `network-architecture` 묶음에 종류별 규칙이 적용되어 이전에 통과하던 묶음이 오류가 될 수 있음
+
+## 0.3.0
+
+- `fig-diagram` 스킬 본문과 참조 문서 추가: 뷰 결정, 공통 표기, mermaid·draw.io 작성법, 묶음과 검증, 플로우차트·소프트웨어 아키텍처·시스템 아키텍처
+- `check` 에 내용 검사 추가: 요소 수 상한, 원본과 `elements` 의 식별자 대조, 그림 안의 제목, 종류별 규칙, 비밀·주소 형태 문자열, 본문 폭에서의 글자 크기
+- `check` 에 묶음들이 든 폴더를 주면 같은 대상의 그림끼리 식별자와 이름을 대조
+- `figure.json` 에 선택 필드 `level`, `subject` 와 요소의 `type`, `responsibility` 추가 (형식 버전 1 유지)
+- 설정 `min_font_px` 추가
+- 예시 묶음 `examples/` 추가
+- 바뀐 동작: `elements` 가 비었거나 원본과 다르면 `check` 가 오류로 보고
+
+## 0.2.0
+
+- `render` 명령 추가: 원본(`.mmd`, `.drawio`)에서 SVG·PNG 를 만들고 `figure.json` 갱신. 렌더 도구가 없으면 "렌더 안 함" 으로 기록
+- `check` 명령 추가: 그림 묶음과 원본의 형식 검사
+- 그림 묶음 형식 `figure.json` 형식 버전 1 (`docs/figure-format.md`)
+- `doctor` 가 원본 형식별 렌더 가능 여부를 표시
+
+## 0.1.0
+
+- `setup`, `doctor`, `uninstall` 명령 추가
+- `fig-diagram` 스킬 설치 (Claude Code, Codex, Gemini CLI, Copilot CLI)
