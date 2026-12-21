@@ -1,6 +1,6 @@
 ---
 name: fig-diagram
-description: Use when the user asks to draw or revise a diagram such as a flowchart, swimlane diagram, ERD, or a software, system or network architecture diagram in this project.
+description: Use when the user asks to draw or revise a diagram such as a flowchart, swimlane diagram, ERD, or a software, system or network architecture diagram in this project. Do not use it for data charts (bar, line, pie), tables, images or logos, writing or publishing documents, or explaining what a diagram type is.
 license: MIT
 ---
 
