@@ -4,6 +4,7 @@ from pathlib import Path
 from domyeon.errors import DomyeonError
 from domyeon.figure.bundle import FIGURE_NAME
 from domyeon.figure.check import check_bundle
+from domyeon.figure.convert import convert_source
 from domyeon.figure.render import render_source
 from domyeon.figure.source import check_source
 from domyeon.figure.views import check_views, find_bundles
@@ -20,6 +21,19 @@ def cmd_render(args: argparse.Namespace) -> int:
         return 1
     result = render_source(source)
     print(result.message)
+    return 0
+
+
+def cmd_convert(args: argparse.Namespace) -> int:
+    source = Path(args.source)
+    findings = check_source(source)
+    if has_error(findings):
+        print(render_findings(findings))
+        return 1
+    result = convert_source(source)
+    print(f"변환 완료: {result.target.name}")
+    for note in result.notes:
+        print(f"- {note}")
     return 0
 
 

@@ -63,7 +63,7 @@ def _is_root() -> bool:
     return hasattr(os, "geteuid") and os.geteuid() == 0
 
 
-def _headless(tool: str, argv: list[str], which: Which) -> list[str]:
+def headless(tool: str, argv: list[str], which: Which) -> list[str]:
     if tool != "drawio":
         return argv
     if _is_root() and sys.platform.startswith("linux"):
@@ -74,6 +74,14 @@ def _headless(tool: str, argv: list[str], which: Which) -> list[str]:
     if not xvfb:
         raise DomyeonError(f"화면 없는 환경: drawio 렌더에 {XVFB} 필요 (xvfb 설치)")
     return [xvfb, "-a", *argv]
+
+
+def failure_reason(done: subprocess.CompletedProcess) -> str:
+    """도구 출력에서 원인 한 줄. `Error:` 로 시작하는 줄을 먼저 고름."""
+    detail = (done.stderr or done.stdout or "").strip().splitlines()
+    named = next((line for line in detail if line.startswith("Error:")), None)
+    reason = named or (detail[-1] if detail else "")
+    return f": {reason[:200]}" if reason else ""
 
 
 def _find_tool(suffix: str, which: Which) -> tuple[str, str] | None:
@@ -107,13 +115,9 @@ def _export(tool: str, exe: str, source: Path, run: Run, which: Which) -> dict[s
     with tempfile.TemporaryDirectory() as tmp:
         for ext in ("svg", "png"):
             output = Path(tmp) / f"{source.stem}.{ext}"
-            done = run(_headless(tool, _argv(tool, exe, source, output), which))
+            done = run(headless(tool, _argv(tool, exe, source, output), which))
             if done.returncode != 0 or not output.is_file() or output.stat().st_size == 0:
-                detail = (done.stderr or done.stdout or "").strip().splitlines()
-                named = next((line for line in detail if line.startswith("Error:")), None)
-                reason = named or (detail[-1] if detail else "")
-                tail = f": {reason[:200]}" if reason else ""
-                raise DomyeonError(f"{tool} 렌더 실패 ({ext}){tail}")
+                raise DomyeonError(f"{tool} 렌더 실패 ({ext}){failure_reason(done)}")
             outputs[ext] = output.read_bytes()
     return outputs
 

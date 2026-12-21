@@ -5,7 +5,7 @@ from pathlib import Path
 from domyeon import __version__
 from domyeon.doctor import run_doctor
 from domyeon.errors import DomyeonError
-from domyeon.figure.commands import cmd_check, cmd_render
+from domyeon.figure.commands import cmd_check, cmd_convert, cmd_render
 from domyeon.findings import has_error, render_findings
 
 
@@ -27,6 +27,10 @@ def build_parser() -> argparse.ArgumentParser:
     render = commands.add_parser("render", help="원본에서 SVG·PNG 를 만들고 figure.json 갱신")
     render.add_argument("source", help="원본 파일 (.mmd, .drawio)")
     render.set_defaults(handler=cmd_render)
+
+    convert = commands.add_parser("convert", help="mermaid flowchart 원본을 draw.io 원본으로 변환")
+    convert.add_argument("source", help="mermaid 원본 파일 (.mmd)")
+    convert.set_defaults(handler=cmd_convert)
 
     check = commands.add_parser("check", help="그림 묶음의 형식·내용 검사")
     check.add_argument("path", help="묶음 폴더, figure.json, 원본 파일 또는 묶음들이 든 폴더")

@@ -10,6 +10,7 @@
 
 - Claude Code: `/plugin marketplace add mskyun721/domyeon` 후 `/plugin install domyeon@domyeon`
 - 직접 복사: `skills/fig-diagram/` 폴더를 호스트의 스킬 폴더(`.claude/skills/` 등)에 복사
+- 확인 범위: Claude Code 의 플러그인 설치. 다른 호스트는 폴더 복사 방식이고 호스트별 인식 여부는 확인하지 못함
 - 설치 후 에이전트에게 다이어그램을 요청하면 `fig-diagram` 스킬이 적용됨
 
 ## 명령
@@ -20,12 +21,17 @@
 |---|---|
 | `domyeon doctor` | 실행 환경, 스킬 파일, 설정, 렌더 도구 점검 |
 | `domyeon render <원본>` | 원본(`.mmd`, `.drawio`) 옆에 SVG 와 2배 해상도 PNG 를 만들고 `figure.json` 갱신 |
+| `domyeon convert <원본.mmd>` | mermaid `flowchart` 원본 옆에 요소 식별자가 같은 draw.io 원본(`.drawio`)을 만듦. 손으로 배치를 고치려 할 때 사용 |
 | `domyeon check <경로>` | 그림 묶음의 형식·내용 검사. 경로는 묶음 폴더, `figure.json`, 원본 파일 중 하나 (오류가 있으면 종료 코드 1) |
 | `domyeon check <폴더>` | 묶음들이 든 폴더를 주면 묶음마다 검사하고 같은 대상(`subject`)의 그림끼리 식별자와 이름을 대조 |
 
 - `render` 는 원본 형식이 틀렸거나 렌더 도구가 실패하면 아무것도 쓰지 않고 종료 코드 1
 - `render` 는 `figure.json` 의 렌더 항목만 바꾸고 나머지 값은 유지. 원본이 바뀌면 육안 확인 기록을 지움
 - `check` 의 경고(`[warn]`)는 종료 코드에 영향 없음
+- `convert` 는 `drawio` 명령이 필요. 변환 결과의 요소·묶음·관계가 원본과 다르면 아무것도 쓰지 않고 종료 코드 1
+  - 같은 이름의 `.drawio` 가 이미 있으면 덮어쓰지 않음. `erDiagram` 등 다른 선언은 대상이 아님
+  - 묶음이 있으면 `figure.json` 의 원본을 새 파일로 바꾸고 렌더 기록을 지움. 이어서 `render` 실행
+  - 원래 `.mmd` 는 지우지 않음. 두 원본을 함께 고치지 않도록 직접 정리
 
 ## 첫 그림
 

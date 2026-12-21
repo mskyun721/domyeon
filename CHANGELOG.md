@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- `convert` 명령 추가: mermaid `flowchart` 원본을 요소 식별자가 같은 draw.io 원본으로 변환
+- draw.io 원본에서 모서리가 완전히 둥근 사각형(`rounded=1;arcSize=50`)을 시작·끝 도형으로 인식
+
 ## 0.5.0
 
 - 설치 방식 변경: 표준 스킬 구조(`.claude-plugin/`, `skills/fig-diagram/`)만 사용. 플러그인으로 설치하거나 스킬 폴더를 복사

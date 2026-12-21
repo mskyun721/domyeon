@@ -2,6 +2,10 @@
 
 - 쓰는 경우: 배치가 뜻을 갖는 구성도, 편집 도구에서 사람이 고쳐야 하는 그림. 그 밖에는 mermaid
 - 파일 확장자는 `.drawio`. 압축하지 않은 XML 로 쓰고 페이지는 하나 (첫 페이지만 렌더·검사)
+- 이미 있는 mermaid `flowchart` 원본을 편집 도구에서 고쳐야 하면 새로 쓰지 말고 `domyeon convert <원본.mmd>` 로 변환
+  - 요소 식별자가 그대로 유지되어 `figure.json` 의 `elements` 를 고칠 필요 없음
+  - 변환 뒤 `domyeon render <원본.drawio>` 와 `domyeon check` 를 다시 실행하고 그림을 확인
+  - 원래 `.mmd` 는 남으므로 더 쓰지 않으면 지움. `erDiagram` 은 변환 대상이 아님
 
 ## 뼈대
 
@@ -43,6 +47,7 @@
 | `style` | 뜻 |
 |---|---|
 | `ellipse` | 시작·끝 |
+| `rounded=1;arcSize=50` | 시작·끝 (mermaid 에서 변환한 원본의 모양) |
 | `rhombus` | 판단 |
 | `text` | 설명 글자 (요소로 세지 않음) |
 | 그 밖 | 단계, 구성요소 |

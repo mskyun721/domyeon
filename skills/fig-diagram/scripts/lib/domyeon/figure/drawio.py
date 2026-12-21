@@ -70,6 +70,8 @@ def _shape(flags: set[str], values: dict[str, str]) -> Shape:
         return "decision"
     if "ellipse" in flags or named.endswith("terminator") or ".start" in named:
         return "terminal"
+    if values.get("rounded") == "1" and values.get("arcSize") == "50":
+        return "terminal"  # draw.io 가 mermaid 의 시작·끝 도형을 바꾼 모양
     return "other"
 
 
