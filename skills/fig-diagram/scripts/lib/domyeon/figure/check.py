@@ -12,6 +12,8 @@ from domyeon.figure.bundle import (
     structure_problems,
 )
 from domyeon.figure.content import check_content, read_diagram
+from domyeon.figure.evidence import check_evidence
+from domyeon.figure.layout import check_layout, read_rendered
 from domyeon.figure.legibility import check_legibility
 from domyeon.figure.scan import scan
 from domyeon.figure.source import check_source
@@ -78,6 +80,9 @@ def _source_findings(folder: Path, figure: dict, source: Path, config: Config) -
             parts = [diagram.title, *(n.label for n in diagram.nodes)]
             parts += [e.label for e in diagram.edges] + [g.label for g in diagram.groups]
             shown = "\n".join(parts)
+            fresh = figure["render"]["source_sha256"] == sha256_of(source)
+            findings.extend(check_layout(source_text, read_rendered(folder, figure, fresh)))
+    findings.extend(check_evidence(folder, figure["evidence"]))
     findings.extend(scan([figure_text, source_text], [figure_text, shown]))
     return findings
 

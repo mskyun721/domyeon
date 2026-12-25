@@ -15,6 +15,9 @@ SVG = '<svg viewBox="0 0 400 300"><text style="font-size: 16px">입력</text></s
 def bundle(tmp_path):
     source = tmp_path / "login.mmd"
     source.write_text(SOURCE)
+    (tmp_path / "domyeon.toml").write_text("")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "login.md").write_text("로그인")
     render_source(source, BOTH, FakeRun())
     (tmp_path / "login.svg").write_text(SVG)
     edit(
@@ -52,6 +55,7 @@ def test_complete_bundle_is_all_ok(bundle):
         ("ok", "묶음"),
         ("ok", "원본"),
         ("ok", "내용"),
+        ("ok", "근거"),
         ("ok", "렌더"),
         ("ok", "글자"),
     ]

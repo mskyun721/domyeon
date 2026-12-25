@@ -2,6 +2,7 @@ import base64
 import html
 import re
 import zlib
+from dataclasses import dataclass
 from urllib.parse import unquote
 from xml.etree import ElementTree  # noqa: S405 - DTD 가 있는 입력은 파싱 전에 거부
 
@@ -10,6 +11,17 @@ from domyeon.figure.model import TITLE_ID, Diagram, Edge, Group, Node, Shape, wi
 _TAG = re.compile(r"<[^>]+>")
 _WRAPPERS = ("object", "UserObject")
 _CONTAINER_STYLES = ("swimlane", "group")
+
+
+@dataclass(frozen=True)
+class Place:
+    """셀의 위치와 크기. 좌표는 부모 기준."""
+
+    x: float
+    y: float
+    width: float
+    height: float
+    relative: bool
 
 
 def inflate(payload: str) -> str:
@@ -75,7 +87,18 @@ def _shape(flags: set[str], values: dict[str, str]) -> Shape:
     return "other"
 
 
-def _cells(model: ElementTree.Element) -> list[dict]:
+def _place(cell: ElementTree.Element) -> Place | None:
+    item = cell.find("mxGeometry")
+    if item is None:
+        return None
+    try:
+        x, y, width, height = (float(item.get(k) or 0) for k in ("x", "y", "width", "height"))
+    except ValueError:
+        return Place(0, 0, 0, 0, False)
+    return Place(x, y, width, height, item.get("relative") == "1")
+
+
+def cells_of(model: ElementTree.Element) -> list[dict]:
     root = model.find("root")
     cells = []
     for item in root if root is not None else ():
@@ -95,6 +118,7 @@ def _cells(model: ElementTree.Element) -> list[dict]:
                 "target": cell.get("target"),
                 "flags": flags,
                 "values": values,
+                "at": _place(cell),
             }
         )
     return cells
@@ -118,7 +142,7 @@ def parse_drawio(text: str) -> Diagram | None:
     model = first_model(text)
     if model is None:
         return None
-    cells = _cells(model)
+    cells = cells_of(model)
     edge_ids = {c["id"] for c in cells if c["edge"]}
     vertices = [c for c in cells if c["vertex"] and c["parent"] not in edge_ids]
     edge_labels: dict[str, list[str]] = {}

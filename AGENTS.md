@@ -29,6 +29,7 @@ python skills/fig-diagram/scripts/domyeon.py check examples
 
 ## 작업 방식
 
+- 다른 사람의 스킬을 설치하거나 코드를 복사하지 않음. 기능을 분석해 새로 작성하고 `docs/design/01-similar-projects-review.md` 5절에 기록
 - 표준 스킬 구조(`skills/<이름>/`, `.claude-plugin/`)만 사용. 자체 설치 명령과 잠금 파일을 두지 않음
 - `figure.json` 형식을 바꾸면 형식 버전과 `docs/figure-format.md` 를 함께 갱신. drafthouse 가 이 형식을 읽음
 - 커밋, push 는 사용자가 요청할 때만
@@ -43,7 +44,7 @@ python skills/fig-diagram/scripts/domyeon.py check examples
 |---|---|
 | `skills/fig-diagram/SKILL.md` | 그리기 절차 |
 | `skills/fig-diagram/references/` | 그림 종류별 규칙 |
-| `skills/fig-diagram/scripts/domyeon.py` | 명령 진입점(`doctor`, `render`, `convert`, `check`) |
+| `skills/fig-diagram/scripts/domyeon.py` | 명령 진입점(`doctor`, `render`, `convert`, `diff`, `text`, `check`) |
 | `skills/fig-diagram/scripts/lib/domyeon/` | 라이브러리 |
 | `.claude-plugin/` | 플러그인 선언과 마켓플레이스 목록 |
 | `examples/` | 종류별 예시 그림 묶음 |

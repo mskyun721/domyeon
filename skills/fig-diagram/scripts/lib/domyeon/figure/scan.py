@@ -20,6 +20,13 @@ _URL = re.compile(r"\b[a-z][a-z0-9+.-]*://[^\s\"'<>|\])]+")
 _INTERNAL_HOST = re.compile(r"\b[\w-]+(?:\.[\w-]+)*\.(?:internal|local|corp|lan|intra)\b")
 
 
+def mask(text: str) -> str:
+    """비밀 형태 문자열을 종류 이름으로 가린다."""
+    for label, pattern in _SECRETS:
+        text = pattern.sub(f"<{label} 가림>", text)
+    return _ASSIGNED.sub("<비밀값 가림>", text)
+
+
 def _addresses(text: str) -> list[str]:
     found = [m for m in _IPV4.findall(text) if all(int(part) <= 255 for part in m.split("."))]
     found += _URL.findall(text)

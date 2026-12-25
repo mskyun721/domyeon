@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Literal
 
 Shape = Literal["terminal", "decision", "other"]
@@ -95,4 +95,24 @@ def without_legend(
         tuple(e for e in edges if e.source not in dropped and e.target not in dropped),
         tuple(g for g in groups if not in_legend(g.id)),
         has_legend,
+    )
+
+
+def renamed_ids(diagram: Diagram, nodes: dict[str, str], groups: dict[str, str]) -> Diagram:
+    """식별자를 (이전 → 이후) 대응표대로 바꾼 그림."""
+    ends = {**groups, **nodes}
+    return replace(
+        diagram,
+        nodes=tuple(
+            replace(n, id=nodes.get(n.id, n.id), group=groups.get(n.group, n.group))
+            for n in diagram.nodes
+        ),
+        edges=tuple(
+            replace(e, source=ends.get(e.source, e.source), target=ends.get(e.target, e.target))
+            for e in diagram.edges
+        ),
+        groups=tuple(
+            replace(g, id=groups.get(g.id, g.id), parent=groups.get(g.parent, g.parent))
+            for g in diagram.groups
+        ),
     )

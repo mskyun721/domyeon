@@ -1,12 +1,15 @@
 import argparse
+import sys
 from pathlib import Path
 
 from domyeon.errors import DomyeonError
 from domyeon.figure.bundle import FIGURE_NAME
 from domyeon.figure.check import check_bundle
 from domyeon.figure.convert import convert_source
+from domyeon.figure.diff import diff_figures, load
 from domyeon.figure.render import render_source
 from domyeon.figure.source import check_source
+from domyeon.figure.textview import text_of
 from domyeon.figure.views import check_views, find_bundles
 from domyeon.findings import has_error, render_findings
 
@@ -34,6 +37,25 @@ def cmd_convert(args: argparse.Namespace) -> int:
     print(f"변환 완료: {result.target.name}")
     for note in result.notes:
         print(f"- {note}")
+    return 0
+
+
+def cmd_diff(args: argparse.Namespace) -> int:
+    result = diff_figures(Path(args.before), Path(args.after))
+    print(f"차이 {len(result.changes)}건" if result.changes else "차이 없음")
+    for change in result.changes:
+        print(f"- {change}")
+    for note in result.notes:
+        print(f"참고: {note}")
+    return 0
+
+
+def cmd_text(args: argparse.Namespace) -> int:
+    side = load(Path(args.path))
+    view = text_of(side.source, side.diagram)
+    print(view.text)
+    for note in view.notes:
+        print(f"참고: {note}", file=sys.stderr)
     return 0
 
 

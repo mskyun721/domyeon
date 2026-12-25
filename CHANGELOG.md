@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- `diff` 명령 추가: 두 그림의 요소·묶음·관계와 `figure.json` 기록의 차이 출력
+- `text` 명령 추가: draw.io 원본을 mermaid 글자로 출력
+- `check` 에 `배치` 항목 추가: draw.io 원본의 겹친 도형, 묶음 밖 요소, 도형·글자·묶음 테두리와 겹치는 선, 교차하는 선, 없는 셀을 가리키는 참조
+- `check` 에 `근거` 항목 추가: `evidence` 의 경로와 줄 번호가 실제로 있는지 확인
+
 ## 0.6.0
 
 - `convert` 명령 추가: mermaid `flowchart` 원본을 요소 식별자가 같은 draw.io 원본으로 변환
