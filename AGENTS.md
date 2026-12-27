@@ -44,7 +44,7 @@ python skills/fig-diagram/scripts/domyeon.py check examples
 |---|---|
 | `skills/fig-diagram/SKILL.md` | 그리기 절차 |
 | `skills/fig-diagram/references/` | 그림 종류별 규칙 |
-| `skills/fig-diagram/scripts/domyeon.py` | 명령 진입점(`doctor`, `render`, `convert`, `diff`, `text`, `check`) |
+| `skills/fig-diagram/scripts/domyeon.py` | 명령 진입점(`doctor`, `render`, `convert`, `diff`, `text`, `record`, `check`) |
 | `skills/fig-diagram/scripts/lib/domyeon/` | 라이브러리 |
 | `.claude-plugin/` | 플러그인 선언과 마켓플레이스 목록 |
 | `examples/` | 종류별 예시 그림 묶음 |

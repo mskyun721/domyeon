@@ -53,5 +53,8 @@
     "png": "sample-network.png"
   },
   "visual_check": true,
-  "level": "deployment"
+  "level": "deployment",
+  "evidence_sha256": {
+    "examples/sample-network/compose.yaml": "1bc68bece6139fa58c33b35b0ede4c822509d05d51ec9afc817cb1bf05c01577"
+  }
 }

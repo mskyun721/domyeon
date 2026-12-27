@@ -18,6 +18,9 @@
     {"id": "verify", "name": "확인"}
   ],
   "evidence": ["src/auth/login.py"],
+  "evidence_sha256": {
+    "src/auth/login.py": "<근거 파일의 SHA-256>"
+  },
   "assumptions": [],
   "render": {
     "rendered": true,
@@ -45,6 +48,7 @@
 | `source` | 문자열 | 원본 파일 이름 (`.mmd` 또는 `.drawio`). 묶음 폴더 안의 파일 이름만 허용, 경로 불가 |
 | `elements` | 객체 목록 | 요소. 각 항목에 `id`(필수, 묶음 안에서 유일), `name`(선택, 문자열), `type`·`responsibility`(선택, 문자열) |
 | `evidence` | 문자열 목록 | 근거 경로 |
+| `evidence_sha256` | 객체 (선택) | 근거 파일을 그림과 마지막으로 대조한 시점의 해시. 키는 `evidence` 에서 줄 번호를 뗀 프로젝트 루트 기준 경로, 값은 그 파일의 SHA-256 (소문자 16진수 64자) |
 | `assumptions` | 문자열 목록 | 근거 없이 추정한 내용 |
 | `render.rendered` | 참·거짓 | 렌더 여부 |
 | `render.tool` | 문자열 | 렌더에 쓴 도구. 렌더하지 않았으면 빈 문자열 |
@@ -55,7 +59,9 @@
 
 ## 규칙
 
-- 누가 쓰는가: `render.*` 는 `domyeon render` 가 기록. 나머지는 그림을 만든 쪽(에이전트나 사람)이 기록
+- 누가 쓰는가: `render.*` 는 `domyeon render`, `evidence_sha256` 은 `domyeon record` 가 기록. 나머지는 그림을 만든 쪽(에이전트나 사람)이 기록
+- `evidence_sha256` 에는 해시만 기록하고 파일 내용은 넣지 않음. 폴더와 비밀값 파일로 보이는 이름은 기록하지 않음
+- `evidence_sha256` 이 있으면 `domyeon check` 가 지금 파일과 대조해 다른 것을 경고로 보고. 없으면 대조하지 않음
 - `domyeon render` 는 `figure.json` 이 없으면 빈 값으로 새로 만들고, 있으면 `render.*` 만 갱신
 - 원본이 바뀐 뒤 렌더하면 `visual_check` 는 `false` 로 되돌아감
 - `render.rendered` 가 `false` 인데 `visual_check` 가 `true` 이면 오류

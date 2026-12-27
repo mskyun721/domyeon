@@ -3,6 +3,7 @@ from pathlib import Path
 from domyeon.config import Config, find_config
 from domyeon.errors import DomyeonError
 from domyeon.figure.bundle import (
+    EVIDENCE_RECORD,
     FIGURE_NAME,
     KINDS,
     SOURCE_TYPES,
@@ -12,7 +13,7 @@ from domyeon.figure.bundle import (
     structure_problems,
 )
 from domyeon.figure.content import check_content, read_diagram
-from domyeon.figure.evidence import check_evidence
+from domyeon.figure.evidence import check_evidence, check_recorded
 from domyeon.figure.layout import check_layout, read_rendered
 from domyeon.figure.legibility import check_legibility
 from domyeon.figure.scan import scan
@@ -83,6 +84,7 @@ def _source_findings(folder: Path, figure: dict, source: Path, config: Config) -
             fresh = figure["render"]["source_sha256"] == sha256_of(source)
             findings.extend(check_layout(source_text, read_rendered(folder, figure, fresh)))
     findings.extend(check_evidence(folder, figure["evidence"]))
+    findings.extend(check_recorded(folder, figure["evidence"], figure.get(EVIDENCE_RECORD)))
     findings.extend(scan([figure_text, source_text], [figure_text, shown]))
     return findings
 

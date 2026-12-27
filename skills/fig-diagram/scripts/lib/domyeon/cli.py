@@ -5,7 +5,14 @@ from pathlib import Path
 from domyeon import __version__
 from domyeon.doctor import run_doctor
 from domyeon.errors import DomyeonError
-from domyeon.figure.commands import cmd_check, cmd_convert, cmd_diff, cmd_render, cmd_text
+from domyeon.figure.commands import (
+    cmd_check,
+    cmd_convert,
+    cmd_diff,
+    cmd_record,
+    cmd_render,
+    cmd_text,
+)
 from domyeon.findings import has_error, render_findings
 
 
@@ -40,6 +47,10 @@ def build_parser() -> argparse.ArgumentParser:
     text = commands.add_parser("text", help="draw.io 원본을 mermaid 글자로 출력")
     text.add_argument("path", help="묶음 폴더, figure.json 또는 원본 파일 (.drawio)")
     text.set_defaults(handler=cmd_text)
+
+    record = commands.add_parser("record", help="근거 파일의 지금 해시를 figure.json 에 기록")
+    record.add_argument("path", help="묶음 폴더, figure.json 또는 원본 파일")
+    record.set_defaults(handler=cmd_record)
 
     check = commands.add_parser("check", help="그림 묶음의 형식·내용 검사")
     check.add_argument("path", help="묶음 폴더, figure.json, 원본 파일 또는 묶음들이 든 폴더")
