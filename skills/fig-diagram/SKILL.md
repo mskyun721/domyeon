@@ -30,13 +30,14 @@ license: MIT
 3. 근거 모으기: 요소와 관계마다 근거(파일, 사용자가 준 자료)를 확인. 근거가 없는 것은 그리지 않거나 가정으로 기록 → `references/notation.md`
 4. 요소 목록 정하기: 식별자, 이름, 유형, 책임을 먼저 표로 정하고 요소 수 상한을 넘으면 그리기 전에 분할
 5. 원본 쓰기: 기본은 mermaid(ERD 는 `erDiagram` 선언, 그 밖에는 `flowchart` 선언) → `references/mermaid.md`. 배치가 중요하거나 편집 도구에서 고쳐야 하면 draw.io → `references/drawio.md`
-6. 묶음 만들기와 검증: `domyeon render <원본>` → `figure.json` 채우기 → `domyeon check <묶음 폴더>` → 렌더한 그림 직접 확인 → `references/bundle.md`
+6. 묶음 만들기와 검증: `domyeon render <원본>` → `figure.json` 채우기 → `domyeon check <묶음 폴더>` → 렌더한 그림 직접 확인 → `domyeon record <묶음 폴더>` 로 근거 시점 기록 → `references/bundle.md`
 7. 보고: 검증 3단계 결과를 단계별로 보고. 하지 않은 단계는 하지 않았다고 적음
 
 ## 지켜야 할 것
 
 - 한 그림에 한 가지 질문, 한 가지 수준. 수준을 섞지 않음
 - 근거에 없는 요소나 값을 그리지 않음. 추정은 `assumptions` 에 기록
+- 있는 그림을 고치거나 다시 쓰기 전에 `domyeon check` 로 근거가 바뀌었는지 확인. 바뀐 근거를 다시 읽어 그림과 대조한 뒤에만 `domyeon record` 실행
 - 같은 대상을 그린 여러 그림은 같은 요소에 같은 식별자와 이름을 사용
 - 렌더한 그림을 직접 본 뒤에만 `visual_check` 를 `true` 로 기록. 렌더하지 못했으면 "육안 확인 안 함" 으로 보고
 - 그림 내용을 외부 렌더 서비스로 보내지 않음

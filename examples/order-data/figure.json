@@ -34,5 +34,8 @@
     "svg": "order-data.svg",
     "png": "order-data.png"
   },
-  "visual_check": true
+  "visual_check": true,
+  "evidence_sha256": {
+    "examples/order-data/schema.sql": "b733e63e4cae0ec373363c1e3d94be2f21678115b5f4d17358099a6bd24de29b"
+  }
 }

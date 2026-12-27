@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from domyeon.errors import DomyeonError
@@ -25,6 +26,9 @@ _STRINGS = ("kind", "title", "alt", "caption", "source")
 _STRING_LISTS = ("evidence", "assumptions")
 _RENDER_STRINGS = ("tool", "note", "source_sha256")
 _OUTPUTS = ("svg", "png")
+# 근거 파일을 마지막으로 대조한 시점의 해시. domyeon record 가 기록
+EVIDENCE_RECORD = "evidence_sha256"
+_SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 def plain_name(value: object) -> bool:
@@ -95,6 +99,17 @@ def _render(value: object) -> list[str]:
     return problems
 
 
+def _evidence_record(value: object) -> list[str]:
+    if not isinstance(value, dict):
+        return [f"{EVIDENCE_RECORD}: 객체가 아님"]
+    bad = [k for k, v in value.items() if not isinstance(v, str) or not _SHA256.fullmatch(v)]
+    return (
+        [f"{EVIDENCE_RECORD}: SHA-256 이 아닌 값 {len(bad)}개 (domyeon record 로 기록)"]
+        if bad
+        else []
+    )
+
+
 def structure_problems(raw: object) -> list[str]:
     """형식 버전 1 의 필드와 타입만 확인. 값의 의미는 check 가 판정."""
     if not isinstance(raw, dict):
@@ -114,6 +129,8 @@ def structure_problems(raw: object) -> list[str]:
         value = raw.get(key)
         if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
             problems.append(f"{key}: 문자열 목록이 아님")
+    if EVIDENCE_RECORD in raw:
+        problems.extend(_evidence_record(raw[EVIDENCE_RECORD]))
     problems.extend(_elements(raw.get("elements")))
     problems.extend(_render(raw.get("render")))
     if not isinstance(raw.get("visual_check"), bool):

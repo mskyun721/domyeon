@@ -55,6 +55,8 @@ def test_examples_pass_check(capsys):
     out = capsys.readouterr().out
     assert "[error]" not in out
     assert "대상 domyeon: 그림 3개, 공통 식별자 5개" in out
+    assert out.count("기록한 뒤 바뀐 근거 없음 (1개)") == 2
+    assert "다시 확인할 근거" not in out
     kinds = {
         json.loads(path.read_text(encoding="utf-8"))["kind"]
         for path in (ROOT / "examples").rglob("figure.json")

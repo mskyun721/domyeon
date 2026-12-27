@@ -7,6 +7,7 @@ from domyeon.figure.bundle import FIGURE_NAME
 from domyeon.figure.check import check_bundle
 from domyeon.figure.convert import convert_source
 from domyeon.figure.diff import diff_figures, load
+from domyeon.figure.record import record_bundle
 from domyeon.figure.render import render_source
 from domyeon.figure.source import check_source
 from domyeon.figure.textview import text_of
@@ -56,6 +57,16 @@ def cmd_text(args: argparse.Namespace) -> int:
     print(view.text)
     for note in view.notes:
         print(f"참고: {note}", file=sys.stderr)
+    return 0
+
+
+def cmd_record(args: argparse.Namespace) -> int:
+    result = record_bundle(Path(args.path))
+    print(result.message)
+    for line in result.lines:
+        print(f"- {line}")
+    for note in result.notes:
+        print(f"참고: {note}")
     return 0
 
 
