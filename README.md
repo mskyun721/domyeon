@@ -1,5 +1,8 @@
 # domyeon
 
+> [drafthouse](https://github.com/mskyun721/drafthouse) 로 통합됨. 이 저장소는 보관 상태이며 `fig-diagram` 스킬은 drafthouse 에서 이어서 개발.
+> 새로 설치할 때는 `/plugin marketplace add mskyun721/drafthouse` 후 `/plugin install drafthouse@drafthouse` 사용.
+
 코딩 에이전트로 다이어그램(플로우차트, 스윔레인, ERD, 소프트웨어·시스템·네트워크 아키텍처)을 그리고 점검하는 스킬(`fig-diagram`).
 
 - 문서 도구 없이 단독으로 사용 가능
